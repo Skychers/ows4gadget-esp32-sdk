@@ -1,12 +1,17 @@
 # OWS for Gadget · ESP32 SDK
 
-The current xixi-gadget release uses only the physical PTT button and onboard audio. Earbud controls and two-way translation are future integrations.
+The first generation of OWS for Gadget targets the **SC-J26** open-ear earbuds.
 
-**Under development** · SC-J26 · ESP32-S3 · ESP-IDF 5.5.2 · NimBLE
+**Under development** · ESP32-S3 · ESP-IDF 5.5.2 · NimBLE
 
 Build a push-to-talk accessory for an ESP32 gadget. The discovery example
 runs on a board with BLE and a serial console. It needs no phone, cloud
 account, voice agent, or proprietary codec to scan.
+
+The included example supports BLE discovery only. Pairing and push-to-talk
+audio require a compatible SC-J26 driver that is not included in this repository.
+
+The current xixi-gadget release uses only the physical PTT button and onboard audio. Earbud controls and two-way translation are future integrations.
 
 ## How the pieces fit
 
@@ -44,7 +49,7 @@ board reserved for this example. Flashing replaces its existing application
 and partition table. Do not run it on a configured product.
 
 ```sh
-git clone https://github.com/Skytech-Creations-Thailand-Co-Ltd/ows4gadget-esp32-sdk.git
+git clone https://github.com/Skychers/ows4gadget-esp32-sdk.git
 cd ows4gadget-esp32-sdk/examples/discovery
 idf.py set-target esp32s3
 idf.py build
