@@ -1,17 +1,38 @@
 # OWS for Gadget · ESP32 SDK
 
-The first generation of OWS for Gadget targets the **SC-J26** open-ear earbuds.
+**SC-J26 (Tavin Earbuds)** is the first-generation open-ear headset for this
+SDK. It is a product of Skychers’ customer **[Tavin Devices (泰维德)](https://tavindevices.com/)**.
+Skychers maintains this ESP32 integration SDK.
 
-**Under development** · ESP32-S3 · ESP-IDF 5.5.2 · NimBLE
+**[SC-J26 sales and availability · Tavin Devices](https://tavindevices.myshopify.com/pages/contact)**
+· [Email Tavin about SC-J26](mailto:info@tavindevices.com?subject=SC-J26%20Tavin%20Earbuds%20sales%20enquiry)
 
-Build a push-to-talk accessory for an ESP32 gadget. The discovery example
-runs on a board with BLE and a serial console. It needs no phone, cloud
-account, voice agent, or proprietary codec to scan.
+Ask for **SC-J26** and include your board model and order quantity.
 
-The included example supports BLE discovery only. Pairing and push-to-talk
-audio require a compatible SC-J26 driver that is not included in this repository.
+![Tavin Devices SC-J26 earbuds and charging case. Hold to send microphone audio to the ESP32, release to stop capture, then hear the reply through the earbuds.](docs/media/SC-J26.gif)
 
-The current xixi-gadget release uses only the physical PTT button and onboard audio. Earbud controls and two-way translation are future integrations.
+## What the SC-J26 does
+
+- **Open-ear listening.** The ear clips leave the ear canal open. The charging case recharges both earbuds.
+- **Two Bluetooth uses.** Use Bluetooth Classic for phone audio or the SC-J26
+  BLE Voice integration for a compatible ESP32 gadget. The gadget can act as
+  the voice host without a phone.
+- **Push-to-talk voice.** Hold the gadget button to send audio from the
+  earbud microphone to the ESP32. Release it to stop capture. The ESP32 can
+  then play a reply through the earbuds.
+
+The animation illustrates half-duplex operation with compatible firmware.
+Keep the microphone off between turns and after reconnecting. The host
+application and driver must prevent recording and playback from overlapping.
+
+## What you can run today
+
+**Developer preview** · ESP32-S3 · ESP-IDF 5.5.2 · NimBLE
+
+The [discovery example](#run-the-discovery-example) scans for matching left
+and right earbuds without a phone, cloud account or codec. Pairing and audio
+require a compatible SC-J26 driver. The proprietary BLE Voice transport,
+enrollment and codecs are outside this repository.
 
 ## How the pieces fit
 
