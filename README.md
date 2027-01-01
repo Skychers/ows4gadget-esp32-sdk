@@ -1,29 +1,40 @@
 # OWS for Gadget · ESP32 SDK
 
+## SC-J26 + [xixi-gadget](https://github.com/Skytech-Creations-Thailand-Co-Ltd/xixi-gadget)
+
+Imagine asking your AI assistant a question at a shared desk and hearing
+the answer in your earbuds instead of playing it across the room.
+In this **integration preview**, xixi-gadget is the push-to-talk controller
+and **SC-J26** provides the microphone and speakers.
+
+![SC-J26 beside xixi-gadget. Hold xixi’s lower button to speak through the earbuds. Release to send the question to the computer Hub, then hear the reply in the earbuds.](docs/media/SC-J26.gif)
+
+1. **Hold the lower button on xixi-gadget.** Speak normally. The SC-J26
+   microphone sends your voice to xixi over BLE.
+2. **Release the button.** The microphone turns off. xixi sends your question
+   over Wi-Fi to the Hub on your computer, which calls your chosen AI assistant.
+3. **Listen through SC-J26.** The Hub returns the spoken reply to xixi,
+   which plays it through the earbuds. The microphone stays off until the next press.
+
+> **Development status** — The animation shows the intended headset experience.
+> The [public xixi-gadget release](https://github.com/Skytech-Creations-Thailand-Co-Ltd/xixi-gadget#readme)
+> uses its onboard microphone and speaker. Headset mode needs compatible xixi
+> firmware and a separate SC-J26 driver. The discovery example alone cannot run this demo.
+
+## SC-J26 sales and product information
+
 **SC-J26 (Tavin Earbuds)** is the first-generation open-ear headset for this
 SDK. It is a product of Skychers’ customer **[Tavin Devices (泰维德)](https://tavindevices.com/)**.
 Skychers maintains this ESP32 integration SDK.
 
-**[SC-J26 sales and availability · Tavin Devices](https://tavindevices.myshopify.com/pages/contact)**
-· [Email Tavin about SC-J26](mailto:info@tavindevices.com?subject=SC-J26%20Tavin%20Earbuds%20sales%20enquiry)
+[Ask Tavin Devices about SC-J26 pricing and availability](https://tavindevices.myshopify.com/pages/contact)
+· [Email sales](mailto:info@tavindevices.com?subject=SC-J26%20for%20xixi-gadget%20sales%20enquiry)
 
-Ask for **SC-J26** and include your board model and order quantity.
+Mention **SC-J26** and **xixi-gadget** so Tavin can advise on compatible firmware.
 
-![Tavin Devices SC-J26 earbuds and charging case. Hold to send microphone audio to the ESP32, release to stop capture, then hear the reply through the earbuds.](docs/media/SC-J26.gif)
-
-## What the SC-J26 does
-
-- **Open-ear listening.** The ear clips leave the ear canal open. The charging case recharges both earbuds.
-- **Two Bluetooth uses.** Use Bluetooth Classic for phone audio or the SC-J26
-  BLE Voice integration for a compatible ESP32 gadget. The gadget can act as
-  the voice host without a phone.
-- **Push-to-talk voice.** Hold the gadget button to send audio from the
-  earbud microphone to the ESP32. Release it to stop capture. The ESP32 can
-  then play a reply through the earbuds.
-
-The animation illustrates half-duplex operation with compatible firmware.
-Keep the microphone off between turns and after reconnecting. The host
-application and driver must prevent recording and playback from overlapping.
+The ear clips leave the ear canal open, and the charging case recharges both
+earbuds. SC-J26 supports Bluetooth Classic for phone audio and a dedicated
+BLE Voice path for compatible ESP32 gadgets.
 
 ## What you can run today
 
@@ -83,6 +94,9 @@ pair produces `state=found pairs=1` for one headset. Other states include
 example to repeat the scan. No addresses or pair identifiers are printed.
 
 ## Integrate into your firmware
+
+For half-duplex operation, the host and driver must prevent recording and
+playback from overlapping. Keep the microphone off after reconnecting.
 
 1. Copy [components/sc_j26](components/sc_j26) into your project's components
    directory. Enable the NimBLE central and observer roles. Reserve two links
